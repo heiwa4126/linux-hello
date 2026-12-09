@@ -1,6 +1,7 @@
 NASM    := nasm
 LD      := ld
 NASMFLAGS := -f elf64
+LDFLAGS := -z noseparate-code
 TARGET  := hello
 
 .PHONY: all run clean
@@ -8,7 +9,7 @@ TARGET  := hello
 all: $(TARGET)
 
 $(TARGET): $(TARGET).o
-	$(LD) $< -o $@
+	$(LD) $(LDFLAGS) $< -o $@
 
 %.o: %.asm
 	$(NASM) $(NASMFLAGS) $< -o $@
